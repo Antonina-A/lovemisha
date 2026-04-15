@@ -1,0 +1,207 @@
+:root {
+    --bg: #750f17;
+    --text: #f0e992;
+    --polaroid-bg: #ffffff;
+    --accent: rgba(226, 215, 151, 0.2);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.vinyl-container {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 1000;
+}
+
+.vinyl-record {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #222 30%, #000 70%);
+    border: 2px solid var(--accent);
+}
+
+.playing .vinyl-record {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.equalizer {
+    display: flex;
+    gap: 3px;
+}
+
+.equalizer span {
+    width: 3px;
+    height: 10px;
+    background: var(--text);
+    opacity: 0.5;
+}
+
+.playing .equalizer span {
+    animation: bounce 0.8s infinite alternate;
+}
+
+.equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer span:nth-child(3) { animation-delay: 0.4s; }
+.equalizer span:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes bounce {
+    to { height: 20px; opacity: 1; }
+}
+
+.play-btn {
+    width: 0;
+    height: 0;
+    border-left: 12px solid var(--text);
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    background: none;
+    cursor: pointer;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, var(--bg) 70%);
+}
+
+.vinyl-bg {
+    position: absolute;
+    width: 300vw;
+    height: 300vw;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0.3;
+    background: repeating-radial-gradient(
+        circle at center,
+        transparent 0,
+        transparent 4px,
+        rgba(226, 215, 151, 0.2) 5px,
+        transparent 6px
+    );
+    animation: slow-spin 100s linear infinite;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 40%, rgba(0,0,0,0.3) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes slow-spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    margin: 0;
+    z-index: 2;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    opacity: 0.8;
+    z-index: 2;
+}
+
+.gallery {
+    padding: 50px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.item {
+    transition: transform 0.5s ease, opacity 0.8s ease;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.item img, .polaroid-video {
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    padding: 15px 15px 40px 15px;
+    background: var(--polaroid-bg);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border-radius: 2px;
+}
+
+.polaroid-video {
+    object-fit: cover;
+}
+
+.item:nth-child(4n+1) { transform: rotate(-2deg); }
+.item:nth-child(4n+2) { transform: rotate(2deg); }
+.item:nth-child(4n+3) { transform: rotate(-1deg); }
+.item:nth-child(4n+4) { transform: rotate(1deg); }
+
+.item.quote {
+    max-width: 300px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    font-family: 'EB Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius:
+
+    4px;
+    box-sizing: border-box;
+}
+
+.item.visible {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotation, 0deg));
+}
+
+@media (max-width: 768px) {
+    .grid {
+        gap: 25px;
+    }
+    .item img, .polaroid-video {
+        max-width: 100%;
+    }
+}
